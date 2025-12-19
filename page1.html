@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>Mysterious chest</title>
+  <style>
+    body {
+ background-color: #1e1e2f;
+      color: #fff;
+      font-family: Tahoma, sans-serif;
+      padding: 30px;
+      text-align: center;
+    }
+    h1 { color: #00ffc3; }
+    textarea, input, select {
+      width: 80%;
+      margin: 10px auto;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      resize: vertical;
+    }
+    textarea {
+      height: 150px;
+      background-color: #2e2e3e;
+      color: #eee;
+    }
+    input, select {
+      background-color: #2e2e3e;
+      color: #00ffd1;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #00ffc3;
+      color: #000;
+      font-weight: bold;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    button:hover { background-color: #00bfa3; }
+    #result {
+      margin-top: 20px;
+      background-color: #121220;
+      padding: 15px;
+      border-radius: 10px;
+      color: #00ff80;
+      white-space: pre-wrap;
+      user-select: all;
+      cursor: pointer;
+      min-height: 50px;
+    }
+    #extraInfo {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #bbb;
+      direction: ltr;
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <div id="mainContent">
+    <h1></h1>
+    <p><!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mysterious chest</title>
+  <style>
+    body {
+      background-color: #1e1e2f;
+      color: #fff;
+      font-family: Tahoma, sans-serif;
+      padding: 30px;
+      text-align: center;
+    }
+    h1 { color: #00ffc3; }
+    textarea, input, select {
+      width: 80%;
+      margin: 10px auto;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      resize: vertical;
+    }
+    textarea {
+      height: 150px;
+      background-color: #2e2e3e;
+      color: #eee;
+    }
+    input, select {
+      background-color: #2e2e3e;
+      color: #00ffd1;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #00ffc3;
+      color: #000;
+      font-weight: bold;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    button:hover { background-color: #00bfa3; }
+    #result {
+      margin-top: 20px;
+      background-color: #121220;
+      padding: 15px;
+      border-radius: 10px;
+      color: #00ff80;
+      white-space: pre-wrap;
+      user-select: all;
+      cursor: pointer;
+      min-height: 50px;
+    }
+    #extraInfo {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #bbb;
+      direction: ltr;
+    }
+  </style>
+</head>
+<body>
+<div id="phoneVerification">
+  <h2>Mysterious chest</h2>
+  <input type="text" id="phoneNumber" placeholder="شماره تلفن خود را وارد کنید"><br>
+<input type="text" id="userPhone" placeholder=" تایید شماره تلفن " />
+<input type="email" id="userEmail" placeholder="ایمیل" />
+<button onclick="registerUser()">ثبت‌نام</button>
+  <button onclick="sendOTP()">ارسال کد تأیید</button><br><br>
+  <input type="text" id="otpCode" placeholder=""><br>
+  <button onclick="verifyOTP()">تأیید و ورود</button>
+  <div id="otpMessage" style="margin-top:10px; color:#ff0;"></div>
+<label for="language">🌐</label>
+<select id="language" onchange="changeLanguage()">
+  <option value="fa">فارسی</option>
+  <option value="ar">العربية</option>
+  <option value="en">English</option>
+</select>
+</div>
+
+<div id="mainApp" style="display:none;">
+
+  <h1> Mysterious chest</h1>
+  <textarea id="inputText" placeholder="متن یا رمز را وارد کنید..."></textarea><br>
+  <input id="password" type="text" placeholder="کلید/رمز عبور را وارد کنید" autocomplete="new-password" /><br>
+<div id="passwordStrength" style="margin-top:5px; font-size:14px; color:#bbb;">
+  قدرت رمز: -
+</div>
+<button id="generatePassword" type="button">تولید رمز عبور قوی</button>
+
+  <label> الگوریتم رمزگذاری:</label>
+  <select id="algo">
+    <option value="AES-GCM">AES-GCM</option>
+    <option value="AES-CBC">AES-CBC</option>
+    <option value="RSA">RSA (کلید عمومی/خصوصی)</option>
+    <option value="Caesar">Caesar Cipher</option>
+    <option value="Vigenere">Vigenère Cipher</option>
+    <option value="Base64">Base64</option>
+    <option value="SHA-256">SHA-256 (رمز یک‌طرفه)</option>
+    <option value="SHA-512">SHA-512 (رمز یک‌طرفه)</option>
+    <option value="Playfair">Playfair Cipher</option>
+    <option value="OTP">One-Time Pad (OTP)</option>
+    <option value="Morse">Morse Code</option>
+    <option value="ROT13">ROT13</option>
+    <option value="RC4">RC4</option>
+  </select><br>
+
+  <label> فرمت خروجی:</label>
+  <select id="format">
+    <option value="plain">خروجی یک‌خطی</option>
+    <option value="spaced">با فاصله هر 64 نویسه</option>
+    <option value="newline">با خط جدید هر 64 نویسه</option>
+    <option value="base64" selected>Base64</option>
+    <option value="hex">Hex</option>
+    <option value="binary">Binary</option>
+  </select>
+
+  <label> تعداد تکرار PBKDF2:</label>
+  <input id="iterations" type="number" min="1000" step="1000" value="100000" />
+
+  <label> طول کلید (بیت):</label>
+  <select id="keyLength">
+    <option value="128">128 بیت</option>
+    <option value="192">192 بیت</option>
+    <option value="256" selected>256 بیت</option>
+  </select>
+
+  <label> الگوریتم هش:</label>
+  <select id="hashAlgo">
+    <option value="SHA-256" selected>SHA-256</option>
+    <option value="SHA-384">SHA-384</option>
+    <option value="SHA-512">SHA-512</option>
+  </select><br>
+   <button onclick="window.location.href='page3.html'">برو به نسخه pro<button onclick="encryptText()"> رمزگذاری</button>
+  <button onclick="decryptText()"> رمزگشایی</button>
+  <button onclick="generateKeyPair()"> تولید کلید RSA</button>
+  <button onclick="clearFields()"> پاک‌سازی</button>
+
+
+  <div id="result" onclick="copyToClipboard()">نتیجه در اینجا نمایش داده می‌شود...</div>
+  <div id="extraInfo"></div>
+
+  <script>
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+
+    function copyToClipboard() {
+      const result = document.getElementById("result").textContent;
+      if (result && result !== "نتیجه در اینجا نمایش داده می‌شود...") {
+        navigator.clipboard.writeText(result);
+        alert("متن کپی شد!");
+      }
+    }
+
+    function clearFields() {
+      document.getElementById("inputText").value = "";
+      document.getElementById("password").value = "";
+      document.getElementById("result").textContent = "نتیجه در اینجا نمایش داده می‌شود...";
+      document.getElementById("extraInfo").textContent = "";
+    }
+
+    let rsaKeys = {};
+
+    async function generateKeyPair() {
+      rsaKeys = await crypto.subtle.generateKey(
+        { name: "RSA-OAEP", modulusLength: 4048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+        true,
+        ["encrypt", "decrypt"]
+      );
+      const pubKey = await crypto.subtle.exportKey("spki", rsaKeys.publicKey);
+      const privKey = await crypto.subtle.exportKey("pkcs8", rsaKeys.privateKey);
+      const pubB64 = btoa(String.fromCharCode(...new Uint8Array(pubKey)));
+      const privB64 = btoa(String.fromCharCode(...new Uint8Array(privKey)));
+      document.getElementById("result").textContent = ` کلید عمومی:\n${pubB64}\n\n کلید خصوصی:\n${privB64}`;
+      document.getElementById("extraInfo").textContent = " جفت‌کلید RSA تولید شد";
+    }
+
+    async function getAesKey(password, algo) {
+      const iterations = parseInt(document.getElementById("iterations").value);
+      const keyLength = parseInt(document.getElementById("keyLength").value);
+      const hashAlgo = document.getElementById("hashAlgo").value;
+      const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(password), { name: "PBKDF2" }, false, ["deriveKey"]);
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: enc.encode("salt123"), iterations, hash: hashAlgo },
+        keyMaterial,
+        { name: algo, length: keyLength },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function encryptText() {
+      const text = document.getElementById("inputText").value;
+      const password = document.getElementById("password").value;
+      const algo = document.getElementById("algo").value;
+      if (!text || (!password && !["SHA-256", "SHA-512", "Base64", "Morse", "ROT13"].includes(algo))) return alert("لطفاً متن و کلید را وارد کنید.");
+
+      try {
+        let result = "";
+        switch (algo) {
+          case "AES-GCM":
+          case "AES-CBC":
+            const key = await getAesKey(password, algo);
+            const iv = crypto.getRandomValues(new Uint8Array(algo === "AES-GCM" ? 12 : 16));
+            const encrypted = await crypto.subtle.encrypt({ name: algo, iv }, key, enc.encode(text));
+            result = btoa(String.fromCharCode(...iv) + String.fromCharCode(...new Uint8Array(encrypted)));
+            break;
+          case "RSA":
+            const pubKeyBuffer = Uint8Array.from(atob(password), c => c.charCodeAt(0)).buffer;
+            const pubKey = await crypto.subtle.importKey("spki", pubKeyBuffer, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
+            const rsaEncrypted = await crypto.subtle.encrypt({ name: "RSA-OAEP" }, pubKey, enc.encode(text));
+            result = btoa(String.fromCharCode(...new Uint8Array(rsaEncrypted)));
+            break;
+          case "Caesar":
+            result = caesarEncrypt(text, parseInt(password) || 3);
+            break;
+          case "Vigenere":
+            result = vigenereEncrypt(text, password);
+            break;
+          case "Base64":
+            result = btoa(text);
+            break;
+          case "SHA-256":
+            const hash256 = await crypto.subtle.digest("SHA-256", enc.encode(text));
+            result = Array.from(new Uint8Array(hash256)).map(b => b.toString(16).padStart(2, "0")).join("");
+            break;
+          case "SHA-512":
+            const hash512 = await crypto.subtle.digest("SHA-512", enc.encode(text));
+            result = Array.from(new Uint8Array(hash512)).map(b => b.toString(16).padStart(2, "0")).join("");
+            break;
+          case "Playfair":
+            result = playfairEncrypt(text, password);
+            break;
+          case "OTP":
+            result = otpEncrypt(text, password);
+            break;
+          case "Morse":
+            result = morseEncrypt(text);
+            break;
+          case "ROT13":
+            result = rot13(text);
+            break;
+          case "RC4":
+            result = btoa(rc4(password, text));
+            break;
+        }
+        document.getElementById("result").textContent = result;
+        document.getElementById("extraInfo").textContent = ` رمزگذاری با ${algo}`;
+      } catch (e) {
+        document.getElementById("extraInfo").textContent = " خطا: " + e.message;
+      }
+    }
+
+    async function decryptText() {
+      const text = document.getElementById("inputText").value;
+      const password = document.getElementById("password").value;
+      const algo = document.getElementById("algo").value;
+      if (!text || !password) return alert("لطفاً متن و کلید را وارد کنید.");
+
+      try {
+        let result = "";
+        switch (algo) {
+          case "AES-GCM":
+          case "AES-CBC":
+            const key = await getAesKey(password, algo);
+            const data = atob(text);
+            const ivLength = algo === "AES-GCM" ? 12 : 16;
+            const iv = new Uint8Array(data.slice(0, ivLength).split('').map(c => c.charCodeAt(0)));
+            const cipher = new Uint8Array(data.slice(ivLength).split('').map(c => c.charCodeAt(0)));
+            const decrypted = await crypto.subtle.decrypt({ name: algo, iv }, key, cipher);
+            result = dec.decode(decrypted);
+            break;
+          case "RSA":
+            const privKeyBuffer = Uint8Array.from(atob(password), c => c.charCodeAt(0)).buffer;
+            const privKey = await crypto.subtle.importKey("pkcs8", privKeyBuffer, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
+            const decryptedRSA = await crypto.subtle.decrypt({ name: "RSA-OAEP" }, privKey, Uint8Array.from(atob(text), c => c.charCodeAt(0)));
+            result = dec.decode(decryptedRSA);
+            break;
+          case "Caesar":
+            result = caesarDecrypt(text, parseInt(password) || 3);
+            break;
+          case "Vigenere":
+            result = vigenereDecrypt(text, password);
+            break;
+          case "Base64":
+            result = atob(text);
+            break;
+          case "Playfair":
+            result = playfairDecrypt(text, password);
+            break;
+          case "OTP":
+            result = otpDecrypt(text, password);
+            break;
+          case "Morse":
+            result = morseDecrypt(text);
+            break;
+          case "ROT13":
+            result = rot13(text);
+            break;
+          case "RC4":
+            result = rc4(password, atob(text));
+            break;
+          default:
+            result = " این الگوریتم قابل رمزگشایی نیست.";
+        }
+        document.getElementById("result").textContent = result;
+        document.getElementById("extraInfo").textContent = ` رمزگشایی با ${algo}`;
+      } catch (e) {
+        document.getElementById("extraInfo").textContent = " خطا: " + e.message;
+      }
+    }
+
+    function caesarEncrypt(text, shift) {
+      return text.replace(/[a-z]/gi, c => {
+        const base = c <= 'Z' ? 65 : 97;
+        return String.fromCharCode(((c.charCodeAt(0) - base + shift) % 26) + base);
+      });
+    }
+
+    function caesarDecrypt(text, shift) {
+      return caesarEncrypt(text, 26 - (shift % 26));
+    }
+
+    function vigenereEncrypt(text, key) {
+      key = key.toUpperCase().replace(/[^A-Z]/g, '');
+      let j = 0;
+      return text.replace(/[a-z]/gi, c => {
+        const base = c <= 'Z' ? 65 : 97;
+        const k = key.charCodeAt(j++ % key.length) - 65;
+        return String.fromCharCode(((c.charCodeAt(0) - base + k) % 26) + base);
+      });
+    }
+
+    function vigenereDecrypt(text, key) {
+      key = key.toUpperCase().replace(/[^A-Z]/g, '');
+      let j = 0;
+      return text.replace(/[a-z]/gi, c => {
+        const base = c <= 'Z' ? 65 : 97;
+        const k = key.charCodeAt(j++ % key.length) - 65;
+        return String.fromCharCode(((c.charCodeAt(0) - base - k + 26) % 26) + base);
+      });
+    }
+
+    function otpEncrypt(text, key) {
+      if (key.length < text.length) return "کلید باید حداقل به اندازه متن باشد.";
+      return Array.from(text).map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ key.charCodeAt(i))).join('');
+    }
+
+    function otpDecrypt(text, key) {
+      return otpEncrypt(text, key);
+    }
+
+    function morseEncrypt(text) {
+      const morseMap = {
+        A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.',
+        G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..',
+        M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.',
+        S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-',
+        Y: '-.--', Z: '--..', 0: '-----', 1: '.----', 2: '..---',
+        3: '...--', 4: '....-', 5: '.....', 6: '-....', 7: '--...',
+        8: '---..', 9: '----.', ' ': '/'
+      };
+      return text.toUpperCase().split('').map(ch => morseMap[ch] || '').join(' ');
+    }
+
+    function morseDecrypt(code) {
+      const morseMap = {
+        '.-': 'A', '-...': 'B', '-.-.': 'C', '-..': 'D', '.': 'E',
+        '..-.': 'F', '--.': 'G', '....': 'H', '..': 'I', '.---': 'J',
+        '-.-': 'K', '.-..': 'L', '--': 'M', '-.': 'N', '---': 'O',
+        '.--.': 'P', '--.-': 'Q', '.-.': 'R', '...': 'S', '-': 'T',
+        '..-': 'U', '...-': 'V', '.--': 'W', '-..-': 'X', '-.--': 'Y',
+        '--..': 'Z', '-----': '0', '.----': '1', '..---': '2',
+        '...--': '3', '....-': '4', '.....': '5', '-....': '6',
+        '--...': '7', '---..': '8', '----.': '9', '/': ' '
+      };
+      return code.split(' ').map(code => morseMap[code] || '').join('');
+    }
+
+    function rot13(text) {
+      return text.replace(/[a-zA-Z]/g, c => {
+        const base = c <= 'Z' ? 65 : 97;
+        return String.fromCharCode(((c.charCodeAt(0) - base + 13) % 26) + base);
+      });
+    }
+
+    function rc4(key, str) {
+      let s = [], j = 0, x, res = '';
+      for (let i = 0; i < 256; i++) s[i] = i;
+      for (let i = 0; i < 256; i++) {
+        j = (j + s[i] + key.charCodeAt(i % key.length)) % 256;
+        [s[i], s[j]] = [s[j], s[i]];
+      }
+      i = j = 0;
+      for (let y = 0; y < str.length; y++) {
+        i = (i + 1) % 256;
+        j = (j + s[i]) % 256;
+        [s[i], s[j]] = [s[j], s[i]];
+        x = s[(s[i] + s[j]) %256];
+        res += String.fromCharCode(str.charCodeAt(y) ^ x);
+      }
+      return res;
+    }
+
+    function playfairEncrypt(plaintext, key) {
+      key = key.toUpperCase().replace(/J/g, "I").replace(/[^A-Z]/g, '');
+      plaintext = plaintext.toUpperCase().replace(/J/g, "I").replace(/[^A-Z]/g, '');
+
+      let matrixKey = "";
+      for (let ch of key) {
+        if (!matrixKey.includes(ch)) matrixKey += ch;
+      }
+
+      const alphabet = "ABCDEFGHIKLMNOPQRSTUVWXYZ";
+      for (let ch of alphabet) {
+        if (!matrixKey.includes(ch)) matrixKey += ch;
+      }
+
+      const matrix = [];
+      for (let i = 0; i < 5; i++) {
+        matrix.push(matrixKey.slice(i * 5, i * 5 + 5).split(''));
+      }
+
+      let pairs = [];
+      for (let i = 0; i < plaintext.length; i += 2) {
+        let a = plaintext[i];
+        let b = plaintext[i + 1] || 'X';
+        if (a === b) {
+          pairs.push([a, 'X']);
+          i--;
+        } else {
+          pairs.push([a, b]);
+        }
+      }
+
+      function findPos(ch) {
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            if (matrix[r][c] === ch) return [r, c];
+          }
+        }
+      }
+
+      let ciphertext = "";
+      for (let [a, b] of pairs) {
+        let [r1, c1] = findPos(a);
+        let [r2, c2] = findPos(b);
+        if (r1 === r2) {
+          ciphertext += matrix[r1][(c1 + 1) % 5] + matrix[r2][(c2 + 1) % 5];
+        } else if (c1 === c2) {
+          ciphertext += matrix[(r1 + 1) % 5][c1] + matrix[(r2 + 1) % 5][c2];
+        } else {
+          ciphertext += matrix[r1][c2] + matrix[r2][c1];
+        }
+      }
+
+      return ciphertext;
+    }
+
+    function playfairDecrypt(ciphertext, key) {
+      key = key.toUpperCase().replace(/J/g, "I").replace(/[^A-Z]/g, '');
+      ciphertext = ciphertext.toUpperCase().replace(/J/g, "I").replace(/[^A-Z]/g, '');
+
+      let matrixKey = "";
+      for (let ch of key) {
+        if (!matrixKey.includes(ch)) matrixKey += ch;
+      }
+
+      const alphabet = "ABCDEFGHIKLMNOPQRSTUVWXYZ";
+      for (let ch of alphabet) {
+        if (!matrixKey.includes(ch)) matrixKey += ch;
+      }
+
+      const matrix = [];
+      for (let i = 0; i < 5; i++) {
+        matrix.push(matrixKey.slice(i * 5, i * 5 + 5).split(''));
+      }
+
+      function findPos(ch) {
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            if (matrix[r][c] === ch) return [r, c];
+          }
+        }
+      }
+
+      let plaintext = "";
+      for (let i = 0; i < ciphertext.length; i += 2) {
+        const a = ciphertext[i];
+        const b = ciphertext[i + 1];
+        let [r1, c1] = findPos(a);
+        let [r2, c2] = findPos(b);
+
+        if (r1 === r2) {
+          plaintext += matrix[r1][(c1 + 4) % 5] + matrix[r2][(c2 + 4) % 5];
+        } else if (c1 === c2) {
+          plaintext += matrix[(r1 + 4) % 5][c1] + matrix[(r2 + 4) % 5][c2];
+        } else {
+          plaintext += matrix[r1][c2] + matrix[r2][c1];
+        }
+      }
+
+      return plaintext;
+    }
+document.getElementById("password").addEventListener("input", function () {
+  const strengthText = document.getElementById("passwordStrength");
+  const pwd = this.value;
+
+  let strength = 0;
+  if (pwd.length >= 8) strength++;
+  if (/[A-Z]/.test(pwd)) strength++;
+  if (/[0-9]/.test(pwd)) strength++;
+  if (/[^A-Za-z0-9]/.test(pwd)) strength++;
+
+  if (!pwd) {
+    strengthText.textContent = "قدرت رمز: -";
+    strengthText.style.color = "#bbb";
+  } else if (strength <= 1) {
+    strengthText.textContent = "قدرت رمز: ضعیف";
+    strengthText.style.color = "red";
+  } else if (strength === 2) {
+    strengthText.textContent = "قدرت رمز: متوسط";
+    strengthText.style.color = "orange";
+  } else {
+    strengthText.textContent = "قدرت رمز: قوی";
+    strengthText.style.color = "lime";
+  }
+});
+  </script>
+<script>
+function generateStrongPassword(length = 12) {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+[]{}|;:,.<>?";
+    let password = "";
+    for (let i = 0; i < length; i++) {
+        const randomIndex = Math.floor(Math.random() * chars.length);
+        password += chars[randomIndex];
+    }
+    return password;
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    const button = document.getElementById("generatePassword");
+    const passwordField = document.getElementById("password");
+
+    button.addEventListener("click", function() {
+        passwordField.value = generateStrongPassword(12);
+    });
+});
+</script>
+<body>
+   </script>
+
+  <style>
+    body.light-mode {
+      background: #f0f0f0;
+      color: #222;
+    }
+    body {
+      background: #222;
+      color: #eee;
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    textarea, input, select {
+      margin: 5px 0;
+      padding: 5px;
+      width: 100%;
+    }
+    button {
+      margin: 5px;
+      padding: 10px;
+      cursor: pointer;
+    }
+  </style>
+</body>
+<script>
+let generatedOTP = "";
+
+function sendOTP() {
+  const phone = document.getElementById("phoneNumber").value;
+  if (!phone || phone.length > 11) {
+    document.getElementById("otpMessage").textContent = "Not find please write again .";
+    return;
+  }
+
+  generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+  document.getElementById("otpMessage").textContent = `your code: ${generatedOTP}`;
+}
+
+function verifyOTP() {
+  const enteredCode = document.getElementById("otpCode").value;
+  if (enteredCode === generatedOTP) {
+    document.getElementById("otpMessage").textContent = " تأیید موفقیت‌آمیز!";
+    document.getElementById("phoneVerification").style.display = "none";
+    document.getElementById("mainApp").style.display = "block";
+  } else {
+    document.getElementById("otpMessage").textContent = " not find please try again";
+  }
+}
+const translations = {
+  fa: {
+    phonePlaceholder: "شماره تلفن خود را وارد کنید",
+    userPhonePlaceholder: "تأیید شماره تلفن",
+    userEmailPlaceholder: "ایمیل",
+    sendCode: "ارسال کد تأیید",
+    verifyCode: "تأیید و ورود",
+    register: "ثبت‌نام",
+    inputText: "متن یا رمز را وارد کنید...",
+    password: "کلید/رمز عبور را وارد کنید",
+    encrypt: " رمزگذاری",
+    decrypt: " رمزگشایی",
+    result: "نتیجه در اینجا نمایش داده می‌شود...",
+    generatePassword: "تولید رمز عبور قوی"
+  },
+  en: {
+    phonePlaceholder: "Enter your phone number",
+    userPhonePlaceholder: "Verify phone number",
+    userEmailPlaceholder: "Email",
+    sendCode: "Send verification code",
+    verifyCode: "Verify and login",
+    register: "Register",
+    inputText: "Enter text or password...",
+    password: "Enter key/password",
+    encrypt: " Encrypt",
+    decrypt: " Decrypt",
+    result: "Result will appear here...",
+    generatePassword: "Generate strong password"
+  },
+  ar: {
+    phonePlaceholder: "أدخل رقم هاتفك",
+    userPhonePlaceholder: "تأكيد رقم الهاتف",
+    userEmailPlaceholder: "البريد الإلكتروني",
+    sendCode: "إرسال رمز التحقق",
+    verifyCode: "التحقق والدخول",
+    register: "تسجيل",
+    inputText: "أدخل النص أو كلمة المرور...",
+    password: "أدخل المفتاح/كلمة المرور",
+    encrypt: " تشفير",
+    decrypt: " فك التشفير",
+    result: "سيظهر الناتج هنا...",
+    generatePassword: "توليد كلمة مرور قوية"
+  }
+};
+
+function changeLanguage() {
+  const lang = document.getElementById("language").value;
+  const t = translations[lang];
+
+  document.getElementById("phoneNumber").placeholder = t.phonePlaceholder;
+  document.getElementById("userPhone").placeholder = t.userPhonePlaceholder;
+  document.getElementById("userEmail").placeholder = t.userEmailPlaceholder;
+  document.querySelector("button[onclick='sendOTP()']").textContent = t.sendCode;
+  document.querySelector("button[onclick='verifyOTP()']").textContent = t.verifyCode;
+  document.querySelector("button[onclick='registerUser()']").textContent = t.register;
+  document.getElementById("inputText").placeholder = t.inputText;
+  document.getElementById("password").placeholder = t.password;
+  document.querySelector("button[onclick='encryptText()']").textContent = t.encrypt;
+  document.querySelector("button[onclick='decryptText()']").textContent = t.decrypt;
+  document.getElementById("result").textContent = t.result;
+  document.getElementById("generatePassword").textContent = t.generatePassword;
+}
+</script>
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>تغییر تم و امضای سازنده</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+      padding: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #signatureBtn {
+      display: none;
+    }
+
+    #extraInfo {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      background-color: #f0f0f0;
+      color: #333;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .dark-mode {
+      background-color: #222;
+      color: #eee;
+    }
+
+    .dark-mode #extraInfo {
+      background-color: #333;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="themeBtn">--------------------------------------------------------------------------------------------------------------------------------------------------------------------</button>
+  <button id="signatureBtn"><!-- ورود به پنل مدیریت -->
+<h2 style="margin-top: 30px;"> ورود به پنل مدیریت</h2>
+<input type="password" id="adminCode" placeholder="رمز مدیریت..." />
+<button onclick="unlockAdminPanel()">--------------------------------------------------------------------------------------------------------------------------------------------------------------------</button>
+  <footer>
+    <p>تمامی حقوق محفوظ است - 2025</p>
+  </footer>
+
+<!-- پنل مدیریت -->
+<div id="adminPanel" style="display: none; margin-top: 20px;">
+  <h3> لیست کاربران ثبت‌شده</h3>
+  <div id="userList"></div>
+</div>
+
+<script>
+  const adminPassword = "aha1391";
+  const users = [];
+
+  function registerUser() {
+    const phone = document.getElementById("userPhone").value.trim();
+    const email = document.getElementById("userEmail").value.trim();
+
+    if (!phone || !email) {
+      alert("لطفاً شماره و ایمیل را وارد کنید");
+      return;
+    }
+
+    users.push({
+      id: Date.now(),
+      phone,
+      email,
+      history: ["ثبت‌نام"],
+      blocked: false,
+      locked: false
+    });
+
+    alert(" ثبت‌نام انجام شد");
+    document.getElementById("userPhone").value = "";
+    document.getElementById("userEmail").value = "";
+  }
+
+  function unlockAdminPanel() {
+    const code = document.getElementById("adminCode").value.trim();
+    if (code === adminPassword) {
+      document.getElementById("adminPanel").style.display = "block";
+      renderUsers();
+    } else {
+      alert(" رمز اشتباه است");
+    }
+  }
+
+  function renderUsers() {
+    const container = document.getElementById("userList");
+    container.innerHTML = "";
+
+    users.forEach(user => {
+      const card = document.createElement("div");
+      card.className = "user-card";
+
+      card.innerHTML = `
+        <strong>شماره:</strong> ${user.phone}<br>
+        <strong>ایمیل:</strong> ${user.email}<br>
+        <strong>تاریخچه:</strong> ${user.history.join(", ")}<br>
+        <strong>وضعیت:</strong> ${user.blocked ? "❌ مسدود" : "✅ فعال"} / ${user.locked ? "🔒 قفل‌شده" : "🔓 باز"}<br>
+        <button onclick="toggleBlock(${user.id})">
+          ${user.blocked ? "✅ آزاد کردن" : "🚫 مسدود کردن"}
+        </button>
+        <button onclick="toggleLock(${user.id})">
+          ${user.locked ? "🔓 باز کردن پنل" : "🔒 قفل کردن پنل"}
+        </button>
+      `;
+
+      container.appendChild(card);
+    });
+  }
+
+  function toggleBlock(id) {
+    const user = users.find(u => u.id === id);
+    if (user) {
+      user.blocked = !user.blocked;
+      renderUsers();
+    }
+  }
+
+  function toggleLock(id) {
+    const user = users.find(u => u.id === id);
+    if (user) {
+      user.locked = !user.locked;
+      renderUsers();
+    }
+  }
+</script></button>
+  <div id="extraInfo"></div>
+<script>
+    let themeClickCount = 0;
+    let isDark = false;
+
+    const themeBtn = document.getElementById("themeBtn");
+    const signatureBtn = document.getElementById("signatureBtn");
+    const extraInfo = document.getElementById("extraInfo");
+    const body = document.body;
+
+    themeBtn.addEventListener("click", () => {
+      themeClickCount++;
+      isDark = !isDark;
+
+      // تغییر تم
+      body.classList.toggle("dark-mode", isDark);
+
+      // نمایش دکمه امضا بعد از 101 بار کلیک
+if (themeClickCount >= 101) {
+  const password = prompt(" لطفاً رمز ورود به پنل مدیریت را وارد کنید:");
+  if (password === "1391") {
+    signatureBtn.style.display = "inline-block";
+    document.getElementById("adminPanel").style.display = "block";
+  } else {
+    document.body.innerHTML = "<div style='background:black;color:red;height:100vh;display:flex;justify-content:center;align-items:center;font-size:2em;'>شما بن شدید ❌</div>";
+  }
+}
+    });
+
+    signatureBtn.addEventListener("click", () => {
+      const signature = `
+👨‍💻 <strong>نام سازنده:</strong>امیر حسین عباسی<br>
+📅 <strong>تاریخ ساخت:</strong>2025/8/23<br>
+🛠️ <strong>نسخه:</strong> 1.7.0<br>
+📧 <strong>ایمیل:</strong>AmirhoseinAbbsi11391@gmil.com<br>
+      `;
+      extraInfo.innerHTML = signature;
+    });
+  </script>
+<div id="adminPanel" style="display:none;">
+  <h2>خوش آمدید به پنل مدیریت</h2>
+</div>.</p>
+  </div>
+
+  <div id="calculator">
+    <h2></h2>
+ 
+    <div id="calcResult"></div>
+  </div>
+
+  <script>
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'c') {
+        activatePanicMode();
+      }
+    });
+
+    function activatePanicMode() {
+      document.getElementById('mainContent').style.display = 'none';
+      document.getElementById('calculator').style.display = 'block';
+    }
+
+    function calculate() {
+      const input = document.getElementById('calcInput').value;
+      try {
+        const result = eval(input);
+        document.getElementById('calcResult').innerText = 'نتیجه: ' + result;
+      } catch {
+        document.getElementById('calcResult').innerText = 'خطا در محاسبه';
+      }
+    }
+  </script>
+
+</body>
+</html>
+</body>
+</html>
+</html>
